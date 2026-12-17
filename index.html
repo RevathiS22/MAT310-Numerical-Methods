@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAT310 | Newton–Raphson Method</title>
+<style>
+:root{--navy:#17324d;--teal:#087e8b;--light:#eef6f7;--ink:#243342;--muted:#5c6b78;--line:#d7e1e6;--gold:#f2b84b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.55;background:#f5f8fa}
+header{background:var(--navy);color:white;padding:32px 18px}header .wrap,main{max-width:980px;margin:auto}
+header p{color:#d8e7ef;margin:6px 0}h1{margin:0;font-size:clamp(1.7rem,4vw,2.5rem)}h2{color:var(--navy);margin-top:0}
+main{padding:22px 16px 48px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0;box-shadow:0 3px 12px #17324d0c}
+.tag{display:inline-block;background:#dff2f1;color:#075d66;padding:4px 10px;border-radius:20px;font-size:.85rem;font-weight:bold}
+.formula{background:var(--light);border-left:4px solid var(--teal);padding:14px 16px;border-radius:8px;font-size:1.12rem;font-weight:bold;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:block;font-weight:bold;margin:8px 0 4px}input{width:100%;padding:10px;border:1px solid #aebdc6;border-radius:8px;font-size:1rem}
+button{background:var(--teal);color:white;border:0;padding:11px 16px;border-radius:8px;font-size:1rem;font-weight:bold;cursor:pointer;margin:8px 6px 0 0}
+button.secondary{background:#e8eff3;color:var(--navy)}button:hover{filter:brightness(.95)}
+table{border-collapse:collapse;width:100%;margin-top:12px}th,td{padding:9px;border:1px solid var(--line);text-align:left}th{background:var(--light)}
+.small{color:var(--muted);font-size:.93rem}.answer{font-weight:bold;color:#075d66}.question{padding:14px 0;border-top:1px solid var(--line)}
+footer{text-align:center;color:var(--muted);padding:20px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="tag">MAT310 · Unit III · Engineering Mathematics</span>
+<h1>Learn the Newton–Raphson Method</h1>
+<p>An interactive learning resource for second-year engineering students</p>
+</div></header>
+<main>
+<section class="card">
+<h2>1. Learning outcomes</h2>
+<p>After completing this resource, you should be able to:</p>
+<ul><li>explain how the Newton–Raphson method approximates a root of an equation;</li><li>identify the function and its derivative;</li><li>calculate successive approximations using the iteration formula;</li><li>recognise why the initial guess affects convergence.</li></ul>
+</section>
+<section class="card">
+<h2>2. The central idea</h2>
+<p>Suppose we want to solve <b>f(x) = 0</b>. Starting with an initial approximation <b>x₀</b>, the method uses the tangent to the curve at the current point to obtain a better approximation.</p>
+<div class="formula">x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>) / f′(x<sub>n</sub>)</div>
+<p class="small">Here, f′(x) is the first derivative. The method requires f′(xₙ) ≠ 0. It may fail or diverge for an unsuitable initial guess, so convergence should be checked.</p>
+</section>
+<section class="card">
+<h2>3. Worked example</h2>
+<p>Find an approximate root of <b>f(x) = x³ − 2x − 5</b>, taking <b>x₀ = 2</b>.</p>
+<p><b>Step 1:</b> Differentiate: f′(x) = 3x² − 2.</p>
+<p><b>Step 2:</b> Substitute in the iteration formula:</p>
+<div class="formula">x<sub>n+1</sub> = x<sub>n</sub> − (x<sub>n</sub>³ − 2x<sub>n</sub> − 5)/(3x<sub>n</sub>² − 2)</div>
+<p><b>Step 3:</b> First iteration:</p>
+<p>x₁ = 2 − (8 − 4 − 5)/(12 − 2) = 2.1</p>
+<p><b>Step 4:</b> Repeat the calculation until successive values agree to the required accuracy.</p>
+<div id="worked"></div>
+</section>
+<section class="card">
+<h2>4. Try the interactive calculator</h2>
+<p>Enter a function of the form <b>f(x) = x³ − 2x − 5</b> by entering its coefficients below. This calculator uses a cubic polynomial <b>ax³ + bx² + cx + d</b>.</p>
+<div class="grid">
+<div><label for="a">Coefficient a (x³)</label><input id="a" type="number" step="any" value="1"></div>
+<div><label for="b">Coefficient b (x²)</label><input id="b" type="number" step="any" value="0"></div>
+<div><label for="c">Coefficient c (x)</label><input id="c" type="number" step="any" value="-2"></div>
+<div><label for="d">Constant d</label><input id="d" type="number" step="any" value="-5"></div>
+<div><label for="x0">Initial guess x₀</label><input id="x0" type="number" step="any" value="2"></div>
+<div><label for="tol">Tolerance</label><input id="tol" type="number" step="any" value="0.0001"></div>
+</div>
+<button onclick="calculate()">Calculate iterations</button><button class="secondary" onclick="resetValues()">Reset example</button>
+<div id="result" aria-live="polite"></div>
+<p class="small">Use a non-zero derivative at each iteration. This tool is for learning and checking calculations; show your working in your notebook.</p>
+</section>
+<section class="card">
+<h2>5. Check your understanding</h2>
+<div class="question"><p><b>Q1.</b> The Newton–Raphson iteration formula is:</p>
+<label><input type="radio" name="q1" value="a" style="width:auto"> xₙ₊₁ = xₙ + f(xₙ)</label>
+<label><input type="radio" name="q1" value="b" style="width:auto"> xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ)</label>
+<label><input type="radio" name="q1" value="c" style="width:auto"> xₙ₊₁ = f′(xₙ)/xₙ</label></div>
+<div class="question"><p><b>Q2.</b> For f(x) = x² − 9, what is f′(x)?</p>
+<label><input type="radio" name="q2" value="a" style="width:auto"> 2x</label>
+<label><input type="radio" name="q2" value="b" style="width:auto"> x − 9</label>
+<label><input type="radio" name="q2" value="c" style="width:auto"> x²</label></div>
+<div class="question"><p><b>Q3.</b> What should you do if f′(xₙ) = 0?</p>
+<label><input type="radio" name="q3" value="a" style="width:auto"> Divide by zero</label>
+<label><input type="radio" name="q3" value="b" style="width:auto"> Continue without checking</label>
+<label><input type="radio" name="q3" value="c" style="width:auto"> Stop; the iteration cannot be performed at that value</label></div>
+<button onclick="checkQuiz()">Check answers</button><p id="quizResult" class="answer" aria-live="polite"></p>
+</section>
+<section class="card">
+<h2>6. Practice activity</h2>
+<ol><li>Use the Newton–Raphson method to approximate a root of x³ − x − 1 = 0, starting with x₀ = 1.</li><li>Show at least three iterations and calculate the approximate error between successive values.</li><li>Compare your result with a classmate's result using a different initial guess. Discuss whether both guesses converge.</li></ol>
+<h2>7. Reflection</h2>
+<p>In your own words, explain why the tangent to a curve can help estimate a root. What could happen if the initial approximation is poorly chosen?</p>
+</section>
+<footer>Prepared as a learning resource for MAT310 · Methods for Applied Mathematics</footer>
+</main>
+<script>
+function f(x,a,b,c,d){return a*x*x*x+b*x*x+c*x+d}
+function fp(x,a,b,c){return 3*a*x*x+2*b*x+c}
+function calculate(){
+ const ids=['a','b','c','d','x0','tol'],v=ids.map(id=>Number(document.getElementById(id).value));
+ if(v.some(x=>!Number.isFinite(x))||v[5]<=0){document.getElementById('result').innerHTML='<p class="answer">Enter valid numbers and a positive tolerance.</p>';return}
+ const [a,b,c,d]=v, tol=v[5];let x=v[4],rows=[],converged=false;
+ for(let i=0;i<30;i++){
+  const fx=f(x,a,b,c,d),der=fp(x,a,b,c);
+  if(!Number.isFinite(fx)||!Number.isFinite(der)||Math.abs(der)<1e-14){document.getElementById('result').innerHTML='<p class="answer">Cannot continue: derivative is zero or the calculation is not finite. Try another initial guess.</p>';return}
+  const next=x-fx/der,err=Math.abs(next-x);
+  rows.push([i,x,fx,der,next,err]);
+  if(!Number.isFinite(next)){break}
+  x=next;if(err<tol){converged=true;break}
+ }
+ let out='<h3>Iteration table</h3><table><tr><th>n</th><th>xₙ</th><th>f(xₙ)</th><th>f′(xₙ)</th><th>xₙ₊₁</th><th>|xₙ₊₁ − xₙ|</th></tr>';
+ rows.forEach(r=>out+='<tr>'+r.map((z,i)=>'<td>'+ (i===0?z:Number(z).toFixed(8))+'</td>').join('')+'</tr>');
+ out+='</table><p class="answer">'+(converged?'Approximate root: ':'Last approximation: ')+x.toFixed(8)+'</p><p class="small">'+(converged?'The successive difference is below the selected tolerance.':'The tolerance was not reached within 30 iterations; try a different initial guess or inspect the function.')+'</p>';
+ document.getElementById('result').innerHTML=out;
+}
+function resetValues(){[['a',1],['b',0],['c',-2],['d',-5],['x0',2],['tol',0.0001]].forEach(([id,v])=>document.getElementById(id).value=v);document.getElementById('result').innerHTML='';}
+function checkQuiz(){const correct={q1:'b',q2:'a',q3:'c'};let score=0;for(const q in correct){const chosen=document.querySelector('input[name="'+q+'"]:checked');if(chosen&&chosen.value===correct[q])score++;}document.getElementById('quizResult').textContent='You scored '+score+' out of 3. '+(score===3?'Excellent work!':'Review the explanation and try again.');}
+document.getElementById('worked').innerHTML='<p class="small">The first two values are x₁ = 2.100000 and x₂ ≈ 2.094568. Continue until the required accuracy is reached.</p>';
+</script>
+</body></html>
